@@ -36,7 +36,7 @@
       .hero{
         min-height:100svh;
         display:flex; flex-direction:column;
-        background:linear-gradient(180deg,#fcebe6 0%, #faeae5 55%, #f8e4dc 100%);
+        background:linear-gradient(180deg,#f9ede7 0%, #f6e3da 55%, #f1dacb 100%);
         overflow:hidden;
       }
       .topbar{
@@ -66,29 +66,141 @@
         padding:1vh 16px 0;
       }
       .hero h1{
-        position:relative; z-index:1;
+        position:relative; z-index:2;
         margin:0; text-align:center; white-space:nowrap;
         font-family:var(--serif); font-weight:500;
-        font-size:clamp(56px,13.4vw,210px);
+        font-size:clamp(56px,15.8vw,300px);
         line-height:1.04; letter-spacing:-.01em; color:var(--ink);
       }
       .hero h1 .nails{ font-style:italic; font-weight:500; color:#e58aa5; }
-      .hero-photo{
-        position:relative; z-index:2;
-        width:min(900px,94vw);
-        aspect-ratio:16/8.4;
-        margin-top:clamp(-120px,-6.4vw,-36px);
-        overflow:hidden;
-        -webkit-mask-image:radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 99%);
-                mask-image:radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 99%);
+      /* Hero, the mockup's one composition: the hands run large down the
+         middle IN FRONT of the giant headline (the hands sit on top, the
+         type passes behind them) and bleed off the bottom of the hero,
+         the salon card sits bottom-left over the hands and the shade
+         circles float over the hands at bottom-right — tapping one
+         paints the new shade onto the nails in the photo itself. The
+         photo's edges feather into the page blush (no frame, nothing
+         pasted on). */
+      .hero-main{
+        position:relative; flex:1;
+        width:100%;
       }
-      .hero-photo img{
-        width:100%; height:100%;
-        object-fit:cover; object-position:50% 46%;
+      .tryon-stage{
+        position:relative; z-index:3;
+        height:min(82svh,940px);
+        aspect-ratio:1200/1408;
+        margin:clamp(-150px,-8.6vw,-52px) auto 0;
+      }
+      .tryon-cluster{
+        position:absolute; z-index:4;
+        right:clamp(16px,4.5vw,64px); bottom:30px;
+        width:min(350px,34vw);
+        background:rgba(255,255,255,.86);
+        -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+        border-radius:18px;
+        padding:20px 24px;
+        box-shadow:0 18px 40px rgba(120,60,50,.18);
+      }
+      .tryon-side-label{
+        margin:0;
+        font-size:12.5px; letter-spacing:.3em; text-transform:uppercase; font-weight:600;
+        color:var(--ink-soft);
+      }
+      .tryon-shade{
+        margin:6px 0 14px;
+        font-family:var(--serif); font-style:italic; font-weight:500;
+        font-size:clamp(30px,3vw,40px); line-height:1.05; color:var(--ink);
+      }
+      .tryon-photo{
+        position:absolute; inset:0;
+        --try:#e6a3ae;
+        --paint:#e6a3ae;
+        --deep:.18;
+        --deep-paint:.18;
+        -webkit-mask-image:radial-gradient(ellipse 96% 94% at 50% 52%, #000 52%, transparent 92%);
+                mask-image:radial-gradient(ellipse 96% 94% at 50% 52%, #000 52%, transparent 92%);
+      }
+      .tryon-photo img{ width:100%; height:100%; object-fit:cover; }
+      .nail{
+        position:absolute; z-index:2;
+        --sh:var(--try);
+        transform:translate(-50%,-50%) rotate(var(--r,0deg));
+        /* a true almond plate, not an ellipse: a fuller semicircle at
+           the cuticle (local top) tapering to the soft point of the
+           free edge (local bottom) */
+        border-radius:50% 50% 50% 50% / 44% 44% 56% 56%;
+        /* The shade is blended into the photo, not laid over it: the
+           colour comes from the tapped shade while every highlight,
+           shadow and gloss streak stays the photo's own — so the nail
+           itself changes colour, like the try-on videos. The shape is
+           traced on the real nail plate, so no colour ever spills onto
+           skin beside a nail. */
+        background:var(--sh);
+        mix-blend-mode:color;
+        filter:blur(.6px);
+        pointer-events:none;
+      }
+      /* A multiply twin in the same traced shape sits over the colour
+         blend and multiplies straight against the photo: it gives deep
+         shades their depth — wine and onyx go truly dark instead of
+         washing to grey — while the photo's own gloss still shows
+         through. Its strength is per shade (--deep): barely there for
+         pastels, strong for the darks. */
+      .nail.deep{
+        z-index:3;
+        mix-blend-mode:multiply;
+        opacity:var(--deep);
+      }
+      /* The incoming shade rides on twin layers above the settled ones,
+         clipped shut until a tap paints it on: the stroke sweeps from
+         the cuticle down to the tip of each nail, staggered nail by
+         nail, the way a brush lays polish in the try-on videos. Once
+         the stroke lands, the settled layers take the shade and the
+         twins clip shut again. */
+      .nail.paint{
+        z-index:4;
+        --sh:var(--paint);
+        clip-path:inset(-3% -3% 103% -3%);
+      }
+      .nail.paintdeep{
+        z-index:5;
+        --sh:var(--paint);
+        mix-blend-mode:multiply;
+        opacity:var(--deep-paint);
+        clip-path:inset(-3% -3% 103% -3%);
+      }
+      .nail.paint.painting, .nail.paintdeep.painting{
+        animation:painton .5s ease-out both;
+        animation-delay:var(--d,0ms);
+      }
+      @keyframes painton{
+        from{ clip-path:inset(-3% -3% 103% -3%); }
+        to{ clip-path:inset(-3% -3% -3% -3%); }
+      }
+      .tryon-dots{
+        display:flex; flex-wrap:wrap; gap:11px; align-items:center;
+        max-width:330px;
+      }
+      .tdot{
+        width:34px; height:34px; min-height:34px; border-radius:50%;
+        background:var(--c);
+        border:2px solid rgba(255,255,255,.85);
+        box-shadow:0 3px 8px rgba(90,40,30,.25), inset 0 -4px 7px rgba(0,0,0,.14), inset 0 3px 5px rgba(255,255,255,.35);
+        transition:transform .18s ease, box-shadow .18s ease;
+      }
+      .tdot:hover{ transform:scale(1.1); }
+      .tdot[aria-pressed="true"]{
+        transform:scale(1.16);
+        box-shadow:0 0 0 2px #fff, 0 0 0 4.5px var(--pink), 0 6px 14px rgba(90,40,30,.3),
+                   inset 0 -4px 7px rgba(0,0,0,.14), inset 0 3px 5px rgba(255,255,255,.35);
+      }
+      .tryon-hint{
+        margin:14px 0 0;
+        font-size:14.5px; line-height:1.5; color:var(--ink-soft);
       }
       .hero-card{
-        position:absolute; z-index:3;
-        left:clamp(16px,4.5vw,64px); bottom:34px;
+        position:absolute; z-index:4;
+        left:clamp(16px,4.5vw,64px); bottom:30px;
         background:#fff; border-radius:14px;
         padding:20px 24px; max-width:350px;
         box-shadow:0 18px 40px rgba(120,60,50,.16);
@@ -398,12 +510,22 @@
       footer a{ text-decoration:underline; text-underline-offset:3px; padding:6px 2px; display:inline-block; }
 
       /* ============ RESPONSIVE ============ */
+      @media (max-width:920px){
+        .hero-main{ display:flex; flex-direction:column; align-items:center; padding-bottom:28px; }
+        .tryon-stage{ height:min(56svh,560px); margin-top:-8px; }
+        .tryon-cluster{
+          position:static; order:2; width:min(430px,94vw); margin-top:16px;
+          display:flex; flex-direction:column; align-items:center; text-align:center;
+        }
+        .tryon-dots{ justify-content:center; }
+        .hero-card{ position:static; order:3; margin-top:14px; width:min(430px,94vw); text-align:left; }
+      }
       @media (max-width:680px){
         .topbar{ justify-content:center; }
         .nav{ justify-content:center; letter-spacing:.18em; }
-        .hero h1{ font-size:13vw; }
-        .hero-photo{ aspect-ratio:4/3.1; margin-top:-18px; }
-        .hero-card{ position:static; margin:26px auto 34px 0; }
+        .hero h1{ font-size:12.8vw; }
+        .tryon-stage{ height:auto; width:min(94vw,430px); margin-top:-6px; }
+        .tdot{ width:32px; height:32px; min-height:32px; }
         .hero-stage{ padding-bottom:6px; }
         .shelf-caption{ margin:0 16px 26px; padding:22px 24px; }
         .chips{ justify-content:flex-start; }
@@ -415,17 +537,19 @@
         html{ scroll-behavior:auto; }
         .bottle-float, .bottle-lift{ animation:none; }
         .mini-bottle{ transition:none; }
+        .nail, .tdot{ transition:none; }
+        .nail.paint.painting, .nail.paintdeep.painting{ animation:none; }
       }
     </style>
   </head>
   <body>
 
     <!-- 1 · HERO -->
-    <section class="hero">
+    <section class="hero" id="tryon">
       <div class="topbar">
         <nav class="nav" aria-label="Site">
           <a href="#booking">Services</a><span class="dot">·</span>
-          <a href="#design">Try On</a><span class="dot">·</span>
+          <a href="#tryon">Try On</a><span class="dot">·</span>
           <a href="#shelf">Lookbook</a><span class="dot">·</span>
           <a href="#visit">Visit</a>
         </nav>
@@ -433,14 +557,24 @@
       </div>
       <div class="hero-stage">
         <h1>Cloud 9 <span class="nails">Nails.</span></h1>
-        <div class="hero-photo">
-          <img src="assets/hero-hands.jpg" width="1200" height="1408"
-               alt="Close-up of two hands with long almond nails in a glossy nude-pink finish" />
-        </div>
-        <div class="hero-card">
-          <strong>Cloud 9 Nails — North Hollywood</strong>
-          <span>5142 Lankershim Blvd</span>
-          <span>Mon–Fri 10:00 AM–7:30 PM · Sat 10:00 AM–7:00 PM</span>
+        <div class="hero-main">
+          <div class="tryon-stage">
+            <div class="tryon-photo" id="tryonPhoto">
+              <img src="assets/hero-hands.jpg" width="1200" height="1408"
+                   alt="Close-up of two hands with long almond nails in a glossy nude-pink finish" />
+            </div>
+          </div>
+          <div class="hero-card">
+            <strong>Cloud 9 Nails — North Hollywood</strong>
+            <span>5142 Lankershim Blvd</span>
+            <span>Mon–Fri 10:00 AM–7:30 PM · Sat 10:00 AM–7:00 PM</span>
+          </div>
+          <div class="tryon-cluster">
+            <p class="tryon-side-label">Paint it on</p>
+            <p class="tryon-shade"><em id="tryonName">Blush</em></p>
+            <div class="tryon-dots" role="group" aria-label="Try a shade on the nails" id="tryonDots"></div>
+            <p class="tryon-hint">Tap a shade — watch it appear on the nails themselves</p>
+          </div>
         </div>
       </div>
     </section>
@@ -566,6 +700,93 @@
     <script>
       (function () {
         "use strict";
+
+        /* ---------- 1 · HERO TRY-ON ---------- */
+        /* Shade circles over the hands: tapping one paints the shade onto
+           the nails in the hero photo itself. Every overlay below is
+           traced on a real nail plate of assets/hero-hands.jpg — centre,
+           width, length and tilt measured on enlarged crops of the photo
+           and cross-checked by visual grounding (x, y, width, height in
+           percent of the photo; tilt in degrees, signed so the shape's
+           local top sits at the cuticle and its tip at the free edge:
+           the upper hand's fingers run top-left to bottom-right, the
+           lower hand's top-right to bottom-left). */
+        var TRYON = [
+          { name: "Blush", color: "#e6a3ae", deep: 0.18 },
+          { name: "Cherry", color: "#c22436", deep: 0.35 },
+          { name: "Malaga Wine", color: "#6d1a2d", deep: 0.55 },
+          { name: "Fuchsia Fever", color: "#c9367f", deep: 0.35 },
+          { name: "Lavender Haze", color: "#b7a6d9", deep: 0.15 },
+          { name: "Teal Radiance", color: "#177e7a", deep: 0.45 },
+          { name: "Midnight Blue", color: "#1d2f52", deep: 0.55 },
+          { name: "Black Onyx", color: "#17181a", deep: 0.65 }
+        ];
+        var NAILS = [
+          { x: 74.2, y: 18.7, w: 4.3, h: 7.1, r: -45 },
+          { x: 76.5, y: 41.8, w: 5.6, h: 11.1, r: -19 },
+          { x: 71.3, y: 51.2, w: 6.1, h: 11.5, r: -25 },
+          { x: 61.2, y: 52.4, w: 6.2, h: 11.4, r: -26 },
+          { x: 43.5, y: 50.1, w: 5.1, h: 8.9, r: -38 },
+          { x: 22.8, y: 54.6, w: 4.7, h: 9.2, r: 40 },
+          { x: 18.6, y: 78.9, w: 5.9, h: 11.1, r: 18 },
+          { x: 25.1, y: 88.0, w: 6.7, h: 11.9, r: 18 },
+          { x: 35.2, y: 89.0, w: 6.5, h: 11.1, r: 22 },
+          { x: 52.7, y: 85.3, w: 5.1, h: 8.2, r: 31 }
+        ];
+        var tryonPhoto = document.getElementById("tryonPhoto");
+        var paintEls = [];
+        NAILS.forEach(function (n, i) {
+          /* four traced layers per nail: the settled shade (colour
+             blend + its multiply twin) below, the incoming shade's pair
+             above it, clipped shut until painted on */
+          ["nail", "nail deep", "nail paint", "nail paintdeep"].forEach(function (cls) {
+            var el = document.createElement("span");
+            el.className = cls;
+            el.setAttribute("aria-hidden", "true");
+            el.style.left = n.x + "%";
+            el.style.top = n.y + "%";
+            el.style.width = n.w + "%";
+            el.style.height = n.h + "%";
+            el.style.setProperty("--r", n.r + "deg");
+            el.style.setProperty("--d", (i * 45) + "ms");
+            tryonPhoto.appendChild(el);
+            if (cls === "nail paint" || cls === "nail paintdeep") paintEls.push(el);
+          });
+        });
+        var tryonDots = document.getElementById("tryonDots");
+        var tryonName = document.getElementById("tryonName");
+        var settleTimer = null;
+        TRYON.forEach(function (s, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "tdot";
+          b.style.setProperty("--c", s.color);
+          b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+          b.setAttribute("aria-label", "Try " + s.name + " on the nails");
+          b.addEventListener("click", function () {
+            tryonName.textContent = s.name;
+            Array.prototype.forEach.call(tryonDots.children, function (x) {
+              x.setAttribute("aria-pressed", x === b ? "true" : "false");
+            });
+            /* paint the new shade on over the settled one, cuticle to
+               tip, nail by nail; when the last stroke lands, the settled
+               layers take the shade and the twins clip shut again */
+            tryonPhoto.style.setProperty("--paint", s.color);
+            tryonPhoto.style.setProperty("--deep-paint", s.deep);
+            paintEls.forEach(function (el) {
+              el.classList.remove("painting");
+              void el.offsetWidth;
+              el.classList.add("painting");
+            });
+            if (settleTimer) clearTimeout(settleTimer);
+            settleTimer = setTimeout(function () {
+              tryonPhoto.style.setProperty("--try", s.color);
+              tryonPhoto.style.setProperty("--deep", s.deep);
+              paintEls.forEach(function (el) { el.classList.remove("painting"); });
+            }, 1000);
+          });
+          tryonDots.appendChild(b);
+        });
 
         /* ---------- 2 · THE SHELF ---------- */
         /* The full salon wall: dozens of famous polish colours, every bottle
