@@ -75,10 +75,16 @@
       .hero h1 .nails{ font-style:italic; font-weight:500; color:#e58aa5; }
       .hero-photo{
         position:relative; z-index:2;
-        width:min(440px,74vw);
-        margin-top:clamp(-150px,-8.2vw,-44px);
-        -webkit-mask-image:radial-gradient(ellipse 90% 88% at 50% 50%, #000 74%, transparent 99%);
-                mask-image:radial-gradient(ellipse 90% 88% at 50% 50%, #000 74%, transparent 99%);
+        width:min(900px,94vw);
+        aspect-ratio:16/8.4;
+        margin-top:clamp(-120px,-6.4vw,-36px);
+        overflow:hidden;
+        -webkit-mask-image:radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 99%);
+                mask-image:radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 99%);
+      }
+      .hero-photo img{
+        width:100%; height:100%;
+        object-fit:cover; object-position:50% 46%;
       }
       .hero-card{
         position:absolute; z-index:3;
@@ -105,25 +111,63 @@
         background:
           linear-gradient(180deg, rgba(43,20,4,.28) 0%, rgba(43,20,4,0) 26%, rgba(43,20,4,0) 62%, rgba(30,13,2,.38) 100%);
       }
-      .shade-row{
+      .shelf-rack{
         position:relative; z-index:3;
-        display:flex; justify-content:center; flex-wrap:wrap; gap:10px;
-        padding:28px 16px 0;
+        width:min(1080px,96vw);
+        margin:0 auto 28px;
+        padding:0 4px;
       }
-      .shade-chip{
-        display:flex; align-items:center; gap:9px;
-        padding:11px 19px; border-radius:999px;
-        background:rgba(26,12,4,.55); color:#fff;
-        border:1px solid rgba(255,255,255,.28);
-        backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
-        font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
-        transition:background .2s ease, color .2s ease;
+      .rack-row{ position:relative; margin-top:22px; }
+      .rack-row:first-child{ margin-top:4px; }
+      .rack-row::before{
+        content:""; position:absolute; left:3%; right:3%; top:-14px; height:52px;
+        background:radial-gradient(ellipse at center, rgba(255,196,120,.28), transparent 70%);
+        pointer-events:none;
       }
-      .shade-chip .cdot{
-        width:15px; height:15px; border-radius:50%;
-        background:var(--c); border:1px solid rgba(255,255,255,.55); flex:none;
+      .rack-bottles{
+        position:relative; z-index:1;
+        display:flex; justify-content:space-between; align-items:flex-end;
+        padding:0 6px;
       }
-      .shade-chip[aria-pressed="true"]{ background:#fff; color:#2a1608; }
+      .shelf-board{
+        height:12px; margin-top:1px; border-radius:3px;
+        background:linear-gradient(180deg, #a4713d 0%, #7c4f24 45%, #54320f 100%);
+        box-shadow:0 18px 30px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,214,150,.55);
+      }
+      .mini-bottle{
+        flex:1 1 0; min-width:0; min-height:0;
+        display:flex; flex-direction:column; align-items:center;
+        padding:6px 1px 0;
+        transition:transform .38s cubic-bezier(.22,1.2,.36,1);
+      }
+      .mini-bottle .m-cap{
+        width:10px; height:20px; flex:none;
+        border-radius:2px 2px 1px 1px;
+        background:linear-gradient(90deg, #050505 0%, #2e2e2e 35%, #0a0a0a 100%);
+        box-shadow:inset 1px 0 1px rgba(255,255,255,.25);
+      }
+      .mini-bottle .m-neck{
+        width:6px; height:3px; flex:none;
+        background:rgba(255,255,255,.55);
+      }
+      .mini-bottle .m-body{
+        width:min(26px,4.8vw); height:34px; flex:none;
+        border-radius:4px 4px 5px 5px;
+        border:1px solid rgba(255,255,255,.35);
+        background:
+          linear-gradient(115deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,.05) 40%, rgba(0,0,0,.16) 100%),
+          linear-gradient(180deg,
+            color-mix(in srgb, var(--c) 70%, #ffffff) 0%,
+            var(--c) 55%,
+            color-mix(in srgb, var(--c) 76%, #000000) 100%);
+        box-shadow:inset 0 -4px 7px rgba(0,0,0,.18), inset 0 4px 6px rgba(255,255,255,.2);
+        transition:box-shadow .25s ease;
+      }
+      .mini-bottle[aria-pressed="true"]{ transform:translateY(-9px) scale(1.3); }
+      .mini-bottle[aria-pressed="true"] .m-body{
+        box-shadow:0 0 0 2px rgba(255,255,255,.92), 0 14px 22px rgba(0,0,0,.45),
+                   inset 0 -4px 7px rgba(0,0,0,.18), inset 0 4px 6px rgba(255,255,255,.2);
+      }
       .shelf-stage{
         position:relative; z-index:2; flex:1;
         display:flex; align-items:center; justify-content:center;
@@ -131,7 +175,7 @@
       }
       .bottle-lift{ animation:lift .65s cubic-bezier(.22,1.2,.36,1) both; }
       @keyframes lift{
-        from{ transform:translateY(46px) scale(.78); opacity:.35; }
+        from{ transform:translateY(72px) scale(.68); opacity:.3; }
         to{ transform:translateY(0) scale(1); opacity:1; }
       }
       .bottle-float{ animation:floaty 5.5s ease-in-out infinite; transform:rotate(-5deg); }
@@ -270,11 +314,11 @@
       }
       .booking-bg{
         position:absolute; inset:0;
-        background:url("assets/booking-doorway.jpg") center/cover no-repeat;
+        background:url("assets/booking-arch.jpg") center/cover no-repeat;
       }
       .booking-bg::after{
         content:""; position:absolute; inset:0;
-        background:linear-gradient(90deg, rgba(30,16,4,0) 34%, rgba(30,16,4,.22) 100%);
+        background:linear-gradient(90deg, rgba(30,16,4,0) 40%, rgba(30,16,4,.14) 100%);
       }
       .book-col{ position:relative; z-index:2; width:min(570px,100%); }
       .chips{ display:flex; flex-wrap:wrap; gap:12px; justify-content:flex-end; margin-bottom:15px; }
@@ -357,6 +401,7 @@
       @media (max-width:680px){
         .topbar{ justify-content:center; }
         .nav{ justify-content:center; letter-spacing:.18em; }
+        .hero-photo{ aspect-ratio:4/3.1; margin-top:-52px; }
         .hero-card{ position:static; margin:26px auto 34px 0; }
         .hero-stage{ padding-bottom:6px; }
         .shelf-caption{ margin:0 16px 26px; padding:22px 24px; }
@@ -368,6 +413,7 @@
       @media (prefers-reduced-motion: reduce){
         html{ scroll-behavior:auto; }
         .bottle-float, .bottle-lift{ animation:none; }
+        .mini-bottle{ transition:none; }
       }
     </style>
   </head>
@@ -386,8 +432,10 @@
       </div>
       <div class="hero-stage">
         <h1>Cloud 9 <span class="nails">Nails.</span></h1>
-        <img class="hero-photo" src="assets/hero-hands.jpg" width="1200" height="1408"
-             alt="Close-up of two hands with long almond nails in a glossy nude-pink finish" />
+        <div class="hero-photo">
+          <img src="assets/hero-hands.jpg" width="1200" height="1408"
+               alt="Close-up of two hands with long almond nails in a glossy nude-pink finish" />
+        </div>
         <div class="hero-card">
           <strong>Cloud 9 Nails — North Hollywood</strong>
           <span>5142 Lankershim Blvd</span>
@@ -399,7 +447,6 @@
     <!-- 2 · THE SHELF -->
     <section class="shelf" id="shelf">
       <div class="shelf-bg" aria-hidden="true"></div>
-      <div class="shade-row" role="group" aria-label="Choose a shade" id="shadeRow"></div>
       <div class="shelf-stage">
         <div>
           <div class="bottle-lift" id="bottleLift">
@@ -414,6 +461,7 @@
           <div class="b-shadow" aria-hidden="true"></div>
         </div>
       </div>
+      <div class="shelf-rack" id="shelfRack" role="group" aria-label="Pick any bottle from the shelf"></div>
       <div class="shelf-caption">
         <h3 id="shadeName">Blush</h3>
         <p id="shadeLine">Soft petal pink — the everyday Cloud 9 set.</p>
@@ -519,14 +567,83 @@
         "use strict";
 
         /* ---------- 2 · THE SHELF ---------- */
+        /* The full salon wall: dozens of famous polish colours, every bottle
+           on the shelf is itself the picker — tap one and it comes to the
+           centre, enlarged, with its name. */
+        var FAMILY_LINES = {
+          red: "A forever red — bold, glossy, unmistakable.",
+          berry: "Deep berry richness, made for evenings.",
+          coral: "Warm coral brightness with a holiday glow.",
+          pink: "Soft pink polish — the Cloud 9 signature.",
+          nude: "A barely-there nude that goes with everything.",
+          brown: "Warm and grounded, rich as polished wood.",
+          white: "Clean, milky and effortlessly chic.",
+          grey: "Cool grey with a modern edge.",
+          black: "Pure black — sharp, glossy, dramatic.",
+          plum: "Dark plum drama for after dark.",
+          purple: "A violet statement, soft or bold.",
+          mauve: "Dusty mauve — romantic and understated.",
+          teal: "Serene teal, calm and striking.",
+          blue: "Blue skies to midnight — always fresh.",
+          green: "Botanical green, fresh from the garden.",
+          gold: "Golden shimmer that catches the light.",
+          metal: "Molten metallic shine.",
+          glitter: "Fine glitter that sparkles as you move.",
+          pastel: "A soft pastel whisper of colour.",
+          yellow: "Sunshine in a bottle."
+        };
         var SHADES = [
-          { key: "bordeaux", name: "Bordeaux", color: "#5d1220", light: false, line: "Deep wine red — the after-dark classic." },
-          { key: "cherry",   name: "Cherry",   color: "#c22436", light: false, line: "Bright, glossy red that turns heads." },
-          { key: "blush",    name: "Blush",    color: "#e6a3ae", light: true,  line: "Soft petal pink — the everyday Cloud 9 set." },
-          { key: "pearl",    name: "Pearl",    color: "#eee0d4", light: true,  line: "A milky nude with a soft pearl sheen." },
-          { key: "cocoa",    name: "Cocoa",    color: "#6e4527", light: false, line: "Warm cocoa brown, rich and understated." }
+          { name: "Big Apple Red", color: "#a41228", family: "red" },
+          { name: "I'm Not Really a Waitress", color: "#7e1220", family: "red" },
+          { name: "Malaga Wine", color: "#6d1a2d", family: "berry" },
+          { name: "Bordeaux", color: "#5d1220", family: "berry", line: "Deep wine red — the after-dark classic." },
+          { name: "Cherry", color: "#c22436", family: "red", line: "Bright, glossy red that turns heads." },
+          { name: "Cajun Shrimp", color: "#d84a35", family: "coral" },
+          { name: "Strawberry Margarita", color: "#d94f5c", family: "coral" },
+          { name: "Coral Kiss", color: "#f0765a", family: "coral" },
+          { name: "Peach Daiquiri", color: "#f5a183", family: "coral" },
+          { name: "Blush", color: "#e6a3ae", light: true, family: "pink", line: "Soft petal pink — the everyday Cloud 9 set." },
+          { name: "Bubble Bath", color: "#f3d9d7", light: true, family: "pink" },
+          { name: "Mod About You", color: "#f2c4ce", light: true, family: "pink" },
+          { name: "Princess Pink", color: "#ef9fb8", family: "pink" },
+          { name: "Fuchsia Fever", color: "#c9367f", family: "pink" },
+          { name: "Ballet Slipper", color: "#f6e3dd", light: true, family: "nude" },
+          { name: "Funny Bunny", color: "#f4efe8", light: true, family: "white" },
+          { name: "Pearl", color: "#eee0d4", light: true, family: "nude", line: "A milky nude with a soft pearl sheen." },
+          { name: "Tickle My France-y", color: "#c8a08e", family: "nude" },
+          { name: "Barefoot in Barcelona", color: "#a9745a", family: "brown" },
+          { name: "Cocoa", color: "#6e4527", family: "brown", line: "Warm cocoa brown, rich and understated." },
+          { name: "Espresso", color: "#4a2c1a", family: "brown" },
+          { name: "Chocolate Truffle", color: "#3a1f16", family: "brown" },
+          { name: "Alpine Snow", color: "#f7f5f0", light: true, family: "white" },
+          { name: "Marshmallow", color: "#efe9e2", light: true, family: "white" },
+          { name: "Silver Mist", color: "#c9ccd1", light: true, family: "grey" },
+          { name: "Slate Grey", color: "#6f747c", family: "grey" },
+          { name: "Black Onyx", color: "#17181a", family: "black" },
+          { name: "Lincoln Park After Dark", color: "#2e1a2e", family: "plum" },
+          { name: "Plum Perfect", color: "#5b2a4a", family: "plum" },
+          { name: "Lavender Haze", color: "#b7a6d9", light: true, family: "purple" },
+          { name: "Violet Vision", color: "#7a4fa3", family: "purple" },
+          { name: "Mauve Mood", color: "#a6788a", family: "mauve" },
+          { name: "Teal Radiance", color: "#177e7a", family: "teal" },
+          { name: "Midnight Blue", color: "#1d2f52", family: "blue" },
+          { name: "Sky Blue", color: "#a8c8e8", light: true, family: "blue" },
+          { name: "Mint Sorbet", color: "#bfe3cf", light: true, family: "green" },
+          { name: "Jade Green", color: "#3f7d5a", family: "green" },
+          { name: "Olive Grove", color: "#7a7d46", family: "green" },
+          { name: "Gold Rush", color: "#d9a441", family: "gold" },
+          { name: "Copper Glow", color: "#b87333", family: "metal" },
+          { name: "Rose Gold", color: "#e0a387", family: "metal" },
+          { name: "Glitter Bomb", color: "#d8b7c3", light: true, family: "glitter" },
+          { name: "Champagne", color: "#ecd9b0", light: true, family: "gold" },
+          { name: "Lemon Drop", color: "#f5dd7a", light: true, family: "yellow" },
+          { name: "Buttercream", color: "#f7ead2", light: true, family: "pastel" },
+          { name: "Lilac Dream", color: "#d3c2e8", light: true, family: "pastel" },
+          { name: "Baby Blue", color: "#bcd6f2", light: true, family: "pastel" },
+          { name: "Pistachio", color: "#cfe0bb", light: true, family: "pastel" }
         ];
-        var shadeRow = document.getElementById("shadeRow");
+        var DEFAULT_SHADE = "Blush";
+        var rack = document.getElementById("shelfRack");
         var bottle = document.getElementById("bottle");
         var bottleLift = document.getElementById("bottleLift");
         var bottleLabel = document.getElementById("bottleLabel");
@@ -534,31 +651,44 @@
         var shadeLine = document.getElementById("shadeLine");
         var shadeBtns = [];
 
-        SHADES.forEach(function (s) {
-          var b = document.createElement("button");
-          b.type = "button";
-          b.className = "shade-chip";
-          b.setAttribute("aria-pressed", s.key === "blush" ? "true" : "false");
-          var dot = document.createElement("span");
-          dot.className = "cdot";
-          dot.style.setProperty("--c", s.color);
-          dot.style.background = s.color;
-          b.appendChild(dot);
-          b.appendChild(document.createTextNode(s.name));
-          b.addEventListener("click", function () { setShade(s); });
-          shadeRow.appendChild(b);
-          shadeBtns.push({ btn: b, shade: s });
-        });
+        var PER_ROW = 16;
+        for (var r = 0; r < SHADES.length; r += PER_ROW) {
+          var rowEl = document.createElement("div");
+          rowEl.className = "rack-row";
+          var rowBottles = document.createElement("div");
+          rowBottles.className = "rack-bottles";
+          SHADES.slice(r, r + PER_ROW).forEach(function (s) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "mini-bottle";
+            b.setAttribute("aria-pressed", s.name === DEFAULT_SHADE ? "true" : "false");
+            b.setAttribute("aria-label", s.name + " — pick this bottle");
+            var cap = document.createElement("span"); cap.className = "m-cap";
+            var neck = document.createElement("span"); neck.className = "m-neck";
+            var body = document.createElement("span"); body.className = "m-body";
+            body.style.setProperty("--c", s.color);
+            b.appendChild(cap); b.appendChild(neck); b.appendChild(body);
+            b.addEventListener("click", function () { setShade(s); });
+            rowBottles.appendChild(b);
+            shadeBtns.push({ btn: b, shade: s });
+          });
+          var board = document.createElement("div");
+          board.className = "shelf-board";
+          board.setAttribute("aria-hidden", "true");
+          rowEl.appendChild(rowBottles);
+          rowEl.appendChild(board);
+          rack.appendChild(rowEl);
+        }
 
         function setShade(s) {
           shadeBtns.forEach(function (x) {
-            x.btn.setAttribute("aria-pressed", x.shade.key === s.key ? "true" : "false");
+            x.btn.setAttribute("aria-pressed", x.shade.name === s.name ? "true" : "false");
           });
           bottle.style.setProperty("--shade", s.color);
           bottle.classList.toggle("on-light", !!s.light);
           bottleLabel.textContent = s.name;
           shadeName.textContent = s.name;
-          shadeLine.textContent = s.line;
+          shadeLine.textContent = s.line || FAMILY_LINES[s.family] || "";
           bottleLift.classList.remove("bottle-lift");
           void bottleLift.offsetWidth;
           bottleLift.classList.add("bottle-lift");
