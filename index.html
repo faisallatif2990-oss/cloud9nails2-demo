@@ -401,7 +401,8 @@
       @media (max-width:680px){
         .topbar{ justify-content:center; }
         .nav{ justify-content:center; letter-spacing:.18em; }
-        .hero-photo{ aspect-ratio:4/3.1; margin-top:-52px; }
+        .hero h1{ font-size:13vw; }
+        .hero-photo{ aspect-ratio:4/3.1; margin-top:-18px; }
         .hero-card{ position:static; margin:26px auto 34px 0; }
         .hero-stage{ padding-bottom:6px; }
         .shelf-caption{ margin:0 16px 26px; padding:22px 24px; }
@@ -852,6 +853,7 @@
         var nameInput = document.getElementById("bkName");
         var phoneInput = document.getElementById("bkPhone");
         nameInput.addEventListener("input", function () { nameInput.classList.remove("invalid"); });
+        phoneInput.addEventListener("input", function () { phoneInput.classList.remove("invalid"); });
 
         document.getElementById("waSend").addEventListener("click", function () {
           var missing = [];
@@ -860,6 +862,8 @@
           if (!bk.time) missing.push(document.getElementById("groupTime"));
           var name = nameInput.value.trim();
           if (!name) { nameInput.classList.add("invalid"); missing.push(nameInput); }
+          var phoneVal = phoneInput.value.trim();
+          if (!phoneVal) { phoneInput.classList.add("invalid"); missing.push(phoneInput); }
           if (missing.length) {
             missing.forEach(function (el) { el.classList.add("invalid"); });
             missing[0].scrollIntoView({ behavior: "smooth", block: "center" });
