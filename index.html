@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Cloud 9 Nails — The Nail Story Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --blush:#faeae5;
+        --blush-deep:#f6e0d8;
+        --pink:#e9a2b4;
+        --pink-soft:#eda9ba;
+        --ink:#17120f;
+        --ink-soft:#4a3d38;
+        --olive:#7a8361;
+        --wa-green:#55a05a;
+        --check-red:#e0492f;
+        --serif:"Playfair Display", Georgia, "Times New Roman", serif;
+        --sans:"Jost", "Avenir Next", "Segoe UI", sans-serif;
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{ margin:0; font-family:var(--sans); color:var(--ink); background:var(--blush); -webkit-font-smoothing:antialiased; }
+      button{ font-family:inherit; cursor:pointer; border:none; background:none; color:inherit; }
+      button, [role="button"], input{ min-height:2rem; }
+      a{ color:inherit; text-decoration:none; }
+      img{ display:block; max-width:100%; }
+      section{ position:relative; }
+
+      /* ============ 1 · HERO ============ */
+      .hero{
+        min-height:100svh;
+        display:flex; flex-direction:column;
+        background:linear-gradient(180deg,#fcebe6 0%, #faeae5 55%, #f8e4dc 100%);
+        overflow:hidden;
+      }
+      .topbar{
+        display:flex; align-items:center; justify-content:space-between;
+        gap:14px; flex-wrap:wrap;
+        padding:26px clamp(18px,4.5vw,64px) 6px;
+      }
+      .nav{
+        display:flex; align-items:center; flex-wrap:wrap;
+        gap:clamp(8px,1.6vw,22px);
+        font-size:clamp(11px,1.15vw,15px);
+        letter-spacing:.26em; font-weight:600; text-transform:uppercase;
+      }
+      .nav a{ padding:10px 0; display:inline-block; }
+      .nav .dot{ opacity:.45; font-weight:400; }
+      .book-pill{
+        background:var(--pink); color:#fff;
+        letter-spacing:.22em; font-size:13px; font-weight:600; text-transform:uppercase;
+        padding:14px 28px; border-radius:999px;
+        box-shadow:0 10px 24px rgba(221,127,156,.35);
+        transition:background .2s ease, transform .2s ease;
+      }
+      .book-pill:hover{ background:#e08ea6; }
+      .hero-stage{
+        flex:1; position:relative;
+        display:flex; flex-direction:column; align-items:center;
+        padding:1vh 16px 0;
+      }
+      .hero h1{
+        position:relative; z-index:1;
+        margin:0; text-align:center; white-space:nowrap;
+        font-family:var(--serif); font-weight:500;
+        font-size:clamp(56px,13.4vw,210px);
+        line-height:1.04; letter-spacing:-.01em; color:var(--ink);
+      }
+      .hero h1 .nails{ font-style:italic; font-weight:500; color:#e58aa5; }
+      .hero-photo{
+        position:relative; z-index:2;
+        width:min(440px,74vw);
+        margin-top:clamp(-150px,-8.2vw,-44px);
+        -webkit-mask-image:radial-gradient(ellipse 90% 88% at 50% 50%, #000 74%, transparent 99%);
+                mask-image:radial-gradient(ellipse 90% 88% at 50% 50%, #000 74%, transparent 99%);
+      }
+      .hero-card{
+        position:absolute; z-index:3;
+        left:clamp(16px,4.5vw,64px); bottom:34px;
+        background:#fff; border-radius:14px;
+        padding:20px 24px; max-width:350px;
+        box-shadow:0 18px 40px rgba(120,60,50,.16);
+      }
+      .hero-card strong{ display:block; font-size:17px; font-weight:600; margin-bottom:7px; }
+      .hero-card span{ display:block; font-size:14.5px; color:var(--ink-soft); line-height:1.55; }
+
+      /* ============ 2 · THE SHELF ============ */
+      .shelf{
+        min-height:100svh; overflow:hidden;
+        display:flex; flex-direction:column;
+        background:#2a1608;
+      }
+      .shelf-bg{
+        position:absolute; inset:0;
+        background:url("assets/shelf-wall.jpg") center 38%/cover no-repeat;
+      }
+      .shelf-bg::after{
+        content:""; position:absolute; inset:0;
+        background:
+          linear-gradient(180deg, rgba(43,20,4,.28) 0%, rgba(43,20,4,0) 26%, rgba(43,20,4,0) 62%, rgba(30,13,2,.38) 100%);
+      }
+      .shade-row{
+        position:relative; z-index:3;
+        display:flex; justify-content:center; flex-wrap:wrap; gap:10px;
+        padding:28px 16px 0;
+      }
+      .shade-chip{
+        display:flex; align-items:center; gap:9px;
+        padding:11px 19px; border-radius:999px;
+        background:rgba(26,12,4,.55); color:#fff;
+        border:1px solid rgba(255,255,255,.28);
+        backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+        font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+        transition:background .2s ease, color .2s ease;
+      }
+      .shade-chip .cdot{
+        width:15px; height:15px; border-radius:50%;
+        background:var(--c); border:1px solid rgba(255,255,255,.55); flex:none;
+      }
+      .shade-chip[aria-pressed="true"]{ background:#fff; color:#2a1608; }
+      .shelf-stage{
+        position:relative; z-index:2; flex:1;
+        display:flex; align-items:center; justify-content:center;
+        padding:36px 16px 26px;
+      }
+      .bottle-lift{ animation:lift .65s cubic-bezier(.22,1.2,.36,1) both; }
+      @keyframes lift{
+        from{ transform:translateY(46px) scale(.78); opacity:.35; }
+        to{ transform:translateY(0) scale(1); opacity:1; }
+      }
+      .bottle-float{ animation:floaty 5.5s ease-in-out infinite; transform:rotate(-5deg); }
+      @keyframes floaty{
+        0%,100%{ transform:rotate(-5deg) translateY(0); }
+        50%{ transform:rotate(-5deg) translateY(-9px); }
+      }
+      .bottle{ width:clamp(128px,17vw,168px); filter:drop-shadow(0 34px 30px rgba(20,8,0,.45)); }
+      .b-cap{
+        width:29%; height:118px; margin:0 auto;
+        background:linear-gradient(90deg,#050505 0%, #2c2c2c 30%, #101010 58%, #000 100%);
+        border-radius:7px 7px 3px 3px;
+        position:relative;
+      }
+      .b-cap::after{
+        content:""; position:absolute; top:8px; bottom:8px; left:22%;
+        width:3px; border-radius:2px; background:rgba(255,255,255,.28);
+      }
+      .b-neck{
+        width:19%; height:13px; margin:0 auto;
+        background:linear-gradient(90deg, rgba(255,255,255,.25), rgba(255,255,255,.65), rgba(255,255,255,.25));
+        border-left:1px solid rgba(0,0,0,.18); border-right:1px solid rgba(0,0,0,.18);
+      }
+      .b-body{
+        position:relative; height:172px;
+        border-radius:15px 15px 19px 19px;
+        background:
+          linear-gradient(115deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,.06) 34%, rgba(0,0,0,.14) 88%),
+          linear-gradient(180deg,
+            color-mix(in srgb, var(--shade) 72%, #ffffff) 0%,
+            var(--shade) 46%,
+            color-mix(in srgb, var(--shade) 78%, #000000) 100%);
+        border:1px solid rgba(255,255,255,.4);
+        box-shadow:inset 0 -14px 22px rgba(0,0,0,.18), inset 0 10px 16px rgba(255,255,255,.22);
+        display:flex; align-items:center; justify-content:center;
+        overflow:hidden;
+      }
+      .b-body::before{
+        content:""; position:absolute; top:12px; bottom:12px; left:11px;
+        width:13px; border-radius:8px;
+        background:linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.12));
+      }
+      .b-label{
+        font-size:13px; font-weight:600; letter-spacing:.3em; text-transform:uppercase;
+        text-align:center; padding:0 12px; line-height:1.7;
+        color:#fff; text-shadow:0 1px 6px rgba(0,0,0,.3);
+      }
+      .bottle.on-light .b-label{ color:#5b3a34; text-shadow:none; }
+      .b-shadow{
+        width:62%; height:20px; margin:20px auto 0;
+        background:radial-gradient(ellipse at center, rgba(15,5,0,.5), transparent 68%);
+        border-radius:50%;
+      }
+      .shelf-caption{
+        position:relative; z-index:3; align-self:flex-start;
+        margin:0 16px 32px clamp(16px,4.5vw,64px);
+        background:#fff; border-radius:8px;
+        padding:26px 30px; max-width:440px;
+        box-shadow:0 22px 44px rgba(20,8,0,.35);
+      }
+      .shelf-caption h3{
+        margin:0 0 10px; font-family:var(--serif); font-weight:500;
+        font-size:clamp(26px,3vw,36px); line-height:1.15; color:var(--ink);
+      }
+      .shelf-caption p{ margin:0; font-size:15.5px; line-height:1.55; color:var(--ink-soft); }
+
+      /* ============ 3 · DESIGN YOUR SET ============ */
+      .design{
+        min-height:100svh;
+        display:flex; align-items:center; justify-content:center;
+        padding:72px 16px; overflow:hidden; background:#1c050c;
+      }
+      .design-bg{
+        position:absolute; inset:0;
+        background:url("assets/design-shelves.jpg") center/cover no-repeat;
+      }
+      .design-bg::after{
+        content:""; position:absolute; inset:0;
+        background:linear-gradient(180deg, rgba(46,9,20,.6), rgba(26,4,11,.74));
+      }
+      .panel{
+        position:relative; z-index:2;
+        width:min(900px,100%);
+        background:rgba(52,17,27,.34);
+        backdrop-filter:blur(16px) saturate(1.25); -webkit-backdrop-filter:blur(16px) saturate(1.25);
+        border:1px solid rgba(255,255,255,.3);
+        border-radius:26px;
+        padding:clamp(30px,5vw,58px) clamp(20px,4.5vw,54px);
+        text-align:center; color:#fff;
+        box-shadow:0 30px 70px rgba(0,0,0,.45);
+      }
+      .panel h2{
+        margin:0; font-family:var(--serif); font-style:italic; font-weight:500;
+        font-size:clamp(36px,5.2vw,56px); line-height:1.1;
+      }
+      .g-label{
+        margin:34px 0 15px;
+        font-size:12px; font-weight:500; letter-spacing:.36em; text-transform:uppercase; opacity:.85;
+      }
+      .pills{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+      .pill{
+        padding:13px 27px; border-radius:999px; min-height:50px;
+        border:1px solid rgba(255,255,255,.55);
+        background:rgba(255,255,255,.04); color:#fff;
+        font-size:16.5px; font-weight:500;
+        transition:background .18s ease, border-color .18s ease;
+      }
+      .pill:hover{ border-color:#fff; }
+      .pill[aria-pressed="true"]{ background:var(--pink-soft); border-color:var(--pink-soft); color:#fff; }
+      .dots{ display:flex; flex-wrap:wrap; gap:17px; justify-content:center; padding:4px 0 2px; }
+      .cdot-btn{
+        width:32px; height:32px; min-height:32px; border-radius:50%;
+        background:var(--c); border:2px solid rgba(255,255,255,.4);
+        transition:box-shadow .18s ease, transform .18s ease;
+      }
+      .cdot-btn[aria-pressed="true"]{
+        box-shadow:0 0 0 3px rgba(52,17,27,.9), 0 0 0 5.5px var(--pink-soft);
+        transform:scale(1.08);
+      }
+      .book-look{
+        margin-top:40px; width:100%;
+        background:var(--pink-soft); color:#fff;
+        font-size:16.5px; font-weight:600; letter-spacing:.2em; text-transform:uppercase;
+        padding:19px 20px; border-radius:999px; min-height:58px;
+        box-shadow:0 16px 34px rgba(237,169,186,.3);
+        transition:background .2s ease;
+      }
+      .book-look:hover{ background:#e596ac; }
+
+      /* ============ 4 · BOOKING ============ */
+      .booking{
+        min-height:100svh; overflow:hidden;
+        display:flex; align-items:center; justify-content:flex-end;
+        padding:clamp(34px,6vh,72px) clamp(16px,4.5vw,64px);
+        background:#3d2c1c;
+      }
+      .booking-bg{
+        position:absolute; inset:0;
+        background:url("assets/booking-doorway.jpg") center/cover no-repeat;
+      }
+      .booking-bg::after{
+        content:""; position:absolute; inset:0;
+        background:linear-gradient(90deg, rgba(30,16,4,0) 34%, rgba(30,16,4,.22) 100%);
+      }
+      .book-col{ position:relative; z-index:2; width:min(570px,100%); }
+      .chips{ display:flex; flex-wrap:wrap; gap:12px; justify-content:flex-end; margin-bottom:15px; }
+      .chip{
+        display:flex; align-items:center; gap:9px;
+        background:#fff; border-radius:999px; padding:10px 18px 10px 11px;
+        font-size:14.5px; font-weight:500; color:#2c2320;
+        box-shadow:0 12px 26px rgba(30,14,2,.3);
+      }
+      .chip .check{
+        width:21px; height:21px; flex:none; border-radius:50%;
+        background:var(--check-red); display:grid; place-items:center;
+      }
+      .chip .check svg{ width:11px; height:11px; }
+      .book-card{
+        background:#fff; border-radius:20px;
+        padding:clamp(24px,3.4vw,38px);
+        box-shadow:0 30px 60px rgba(25,10,0,.4);
+      }
+      .book-card h2{
+        margin:0; font-size:clamp(27px,3.2vw,35px); font-weight:700; letter-spacing:-.01em; color:#191412;
+      }
+      .book-card .sub{ margin:7px 0 0; font-size:15.5px; color:#5c514b; }
+      .f-label{ margin:23px 0 11px; font-size:15.5px; font-weight:500; color:#241c19; }
+      .group.invalid .f-label{ color:#c23325; }
+      .spills{ display:flex; flex-wrap:wrap; gap:9px; }
+      .spill{
+        padding:10px 17px; border-radius:9px; min-height:42px;
+        background:#f2f2ef; border:1px solid #e4e4de;
+        font-size:14.5px; font-weight:500; color:#2c2320;
+        transition:background .15s ease, color .15s ease, border-color .15s ease;
+      }
+      .group.invalid .spill{ border-color:#dfa49d; }
+      .spill:hover{ border-color:#c9c9c0; }
+      .spill[aria-pressed="true"]{ background:var(--olive); border-color:var(--olive); color:#fff; }
+      .spill:disabled{ opacity:.38; cursor:default; }
+      .spill:disabled:hover{ border-color:#e4e4de; }
+      .tgrid{ display:grid; grid-template-columns:repeat(4,1fr); gap:9px; }
+      .tgrid .spill{ text-align:center; padding:10px 2px; }
+      .book-card input{
+        width:100%; padding:14px 15px; margin-bottom:11px;
+        border:1px solid #e2e2dc; border-radius:9px; background:#fafaf8;
+        font-family:inherit; font-size:16px; color:var(--ink);
+      }
+      .book-card input:focus{ outline:2px solid var(--pink); outline-offset:0; border-color:transparent; }
+      .book-card input.invalid{ border-color:#d9534a; background:#fdf3f2; }
+      .wa-btn{
+        margin-top:15px; width:100%;
+        display:flex; align-items:center; justify-content:center; gap:11px;
+        background:var(--wa-green); color:#fff;
+        font-size:16.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+        padding:18px 16px; border-radius:11px; min-height:58px;
+        box-shadow:0 14px 28px rgba(63,130,70,.35);
+        transition:background .2s ease;
+      }
+      .wa-btn:hover{ background:#4b8f51; }
+      .wa-btn svg{ width:22px; height:22px; flex:none; }
+      .book-note{
+        margin:15px 4px 0; text-align:right;
+        color:#fff; font-size:14.5px; text-shadow:0 1px 10px rgba(20,8,0,.65);
+      }
+      @keyframes shake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+      .group.invalid, input.invalid{ animation:shake .3s ease; }
+
+      /* ============ 5 · FOOTER ============ */
+      footer{
+        background:linear-gradient(180deg, var(--blush) 0%, var(--blush-deep) 100%);
+        text-align:center; color:var(--ink-soft);
+        padding:46px 20px 54px;
+      }
+      footer .f-name{
+        font-family:var(--serif); font-weight:500; font-style:normal;
+        font-size:29px; color:var(--ink); margin:0 0 12px;
+      }
+      footer .f-name em{ color:#e58aa5; }
+      footer p{ margin:5px 0; font-size:15px; line-height:1.6; }
+      footer a{ text-decoration:underline; text-underline-offset:3px; padding:6px 2px; display:inline-block; }
+
+      /* ============ RESPONSIVE ============ */
+      @media (max-width:680px){
+        .topbar{ justify-content:center; }
+        .nav{ justify-content:center; letter-spacing:.18em; }
+        .hero-card{ position:static; margin:26px auto 34px 0; }
+        .hero-stage{ padding-bottom:6px; }
+        .shelf-caption{ margin:0 16px 26px; padding:22px 24px; }
+        .chips{ justify-content:flex-start; }
+        .booking{ justify-content:center; }
+        .tgrid{ grid-template-columns:repeat(3,1fr); }
+        .book-note{ text-align:left; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        .bottle-float, .bottle-lift{ animation:none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- 1 · HERO -->
+    <section class="hero">
+      <div class="topbar">
+        <nav class="nav" aria-label="Site">
+          <a href="#booking">Services</a><span class="dot">·</span>
+          <a href="#design">Try On</a><span class="dot">·</span>
+          <a href="#shelf">Lookbook</a><span class="dot">·</span>
+          <a href="#visit">Visit</a>
+        </nav>
+        <a class="book-pill" href="#booking">Book a Slot</a>
+      </div>
+      <div class="hero-stage">
+        <h1>Cloud 9 <span class="nails">Nails.</span></h1>
+        <img class="hero-photo" src="assets/hero-hands.jpg" width="1200" height="1408"
+             alt="Close-up of two hands with long almond nails in a glossy nude-pink finish" />
+        <div class="hero-card">
+          <strong>Cloud 9 Nails — North Hollywood</strong>
+          <span>5142 Lankershim Blvd</span>
+          <span>Mon–Fri 10:00 AM–7:30 PM · Sat 10:00 AM–7:00 PM</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · THE SHELF -->
+    <section class="shelf" id="shelf">
+      <div class="shelf-bg" aria-hidden="true"></div>
+      <div class="shade-row" role="group" aria-label="Choose a shade" id="shadeRow"></div>
+      <div class="shelf-stage">
+        <div>
+          <div class="bottle-lift" id="bottleLift">
+            <div class="bottle-float">
+              <div class="bottle" id="bottle">
+                <div class="b-cap"></div>
+                <div class="b-neck"></div>
+                <div class="b-body"><span class="b-label" id="bottleLabel">Blush</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="b-shadow" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="shelf-caption">
+        <h3 id="shadeName">Blush</h3>
+        <p id="shadeLine">Soft petal pink — the everyday Cloud 9 set.</p>
+      </div>
+    </section>
+
+    <!-- 3 · DESIGN YOUR SET -->
+    <section class="design" id="design">
+      <div class="design-bg" aria-hidden="true"></div>
+      <div class="panel">
+        <h2>Design your set</h2>
+
+        <p class="g-label" id="shapeLabel">Shape</p>
+        <div class="pills" role="group" aria-labelledby="shapeLabel" id="shapePills">
+          <button type="button" class="pill" data-value="Almond" aria-pressed="true">Almond</button>
+          <button type="button" class="pill" data-value="Oval" aria-pressed="false">Oval</button>
+          <button type="button" class="pill" data-value="Square" aria-pressed="false">Square</button>
+          <button type="button" class="pill" data-value="Coffin" aria-pressed="false">Coffin</button>
+          <button type="button" class="pill" data-value="Stiletto" aria-pressed="false">Stiletto</button>
+        </div>
+
+        <p class="g-label" id="finishLabel">Finish</p>
+        <div class="pills" role="group" aria-labelledby="finishLabel" id="finishPills">
+          <button type="button" class="pill" data-value="Gloss" aria-pressed="true">Gloss</button>
+          <button type="button" class="pill" data-value="Chrome" aria-pressed="false">Chrome</button>
+          <button type="button" class="pill" data-value="Cat-eye" aria-pressed="false">Cat-eye</button>
+          <button type="button" class="pill" data-value="French tip" aria-pressed="false">French tip</button>
+        </div>
+
+        <p class="g-label" id="colorLabel">Color</p>
+        <div class="dots" role="group" aria-labelledby="colorLabel" id="colorDots">
+          <button type="button" class="cdot-btn" data-value="Pink" aria-pressed="true" aria-label="Pink" style="--c:#f2a7bb"></button>
+          <button type="button" class="cdot-btn" data-value="Red" aria-pressed="false" aria-label="Red" style="--c:#b91c30"></button>
+          <button type="button" class="cdot-btn" data-value="Nude" aria-pressed="false" aria-label="Nude" style="--c:#d9bda6"></button>
+          <button type="button" class="cdot-btn" data-value="White" aria-pressed="false" aria-label="White" style="--c:#ffffff"></button>
+          <button type="button" class="cdot-btn" data-value="Teal" aria-pressed="false" aria-label="Teal" style="--c:#1f7a72"></button>
+          <button type="button" class="cdot-btn" data-value="Gold" aria-pressed="false" aria-label="Gold" style="--c:#d9a441"></button>
+        </div>
+
+        <button type="button" class="book-look" id="bookLook">Book This Look</button>
+      </div>
+    </section>
+
+    <!-- 4 · BOOKING -->
+    <section class="booking" id="booking">
+      <div class="booking-bg" aria-hidden="true"></div>
+      <div class="book-col">
+        <div class="chips" aria-live="polite">
+          <span class="chip">
+            <span class="check"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.2 4.8 9 10 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span id="chipService">Gel X</span>
+          </span>
+          <span class="chip">
+            <span class="check"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.2 4.8 9 10 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span id="chipDay">Today</span>
+          </span>
+        </div>
+
+        <div class="book-card">
+          <h2>Book Your Appointment</h2>
+          <p class="sub">Select your service, date &amp; time to book via WhatsApp</p>
+
+          <div class="group" id="groupService">
+            <p class="f-label" id="serviceLabel">Service</p>
+            <div class="spills" role="group" aria-labelledby="serviceLabel" id="servicePills"></div>
+          </div>
+
+          <div class="group" id="groupDate">
+            <p class="f-label" id="dateLabel">Date</p>
+            <div class="spills" role="group" aria-labelledby="dateLabel" id="datePills"></div>
+          </div>
+
+          <div class="group" id="groupTime">
+            <p class="f-label" id="timeLabel">Available Time</p>
+            <div class="tgrid" role="group" aria-labelledby="timeLabel" id="timeGrid"></div>
+          </div>
+
+          <div class="group" id="groupName">
+            <p class="f-label"><label for="bkName">Name</label></p>
+            <input id="bkName" type="text" autocomplete="name" placeholder="Your name" />
+            <input id="bkPhone" type="tel" autocomplete="tel" placeholder="Phone  +1 (___) ___-____" aria-label="Phone" />
+          </div>
+
+          <button type="button" class="wa-btn" id="waSend">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.69 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.68.31-.24.25-.93.91-.93 2.23 0 1.32.96 2.6 1.1 2.78.13.18 1.9 2.9 4.6 4.06.64.28 1.15.44 1.54.57.65.2 1.23.18 1.7.11.52-.08 1.47-.6 1.81-1.18.35-.58.35-1.07.25-1.18-.11-.1-.23-.16-.48-.28z"/></svg>
+            Send Booking on WhatsApp
+          </button>
+        </div>
+        <p class="book-note">We&rsquo;ll confirm your booking instantly on WhatsApp — no account needed</p>
+      </div>
+    </section>
+
+    <!-- 5 · FOOTER -->
+    <footer id="visit">
+      <p class="f-name">Cloud 9 <em>Nails.</em></p>
+      <p>5142 Lankershim Blvd, North Hollywood, CA 91601 · <a href="tel:+18183582154">(818) 358-2154</a></p>
+      <p>Mon–Fri 10:00 AM–7:30 PM · Sat 10:00 AM–7:00 PM · Sun Closed</p>
+      <p>@cloud9noho · 5,335 followers</p>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ---------- 2 · THE SHELF ---------- */
+        var SHADES = [
+          { key: "bordeaux", name: "Bordeaux", color: "#5d1220", light: false, line: "Deep wine red — the after-dark classic." },
+          { key: "cherry",   name: "Cherry",   color: "#c22436", light: false, line: "Bright, glossy red that turns heads." },
+          { key: "blush",    name: "Blush",    color: "#e6a3ae", light: true,  line: "Soft petal pink — the everyday Cloud 9 set." },
+          { key: "pearl",    name: "Pearl",    color: "#eee0d4", light: true,  line: "A milky nude with a soft pearl sheen." },
+          { key: "cocoa",    name: "Cocoa",    color: "#6e4527", light: false, line: "Warm cocoa brown, rich and understated." }
+        ];
+        var shadeRow = document.getElementById("shadeRow");
+        var bottle = document.getElementById("bottle");
+        var bottleLift = document.getElementById("bottleLift");
+        var bottleLabel = document.getElementById("bottleLabel");
+        var shadeName = document.getElementById("shadeName");
+        var shadeLine = document.getElementById("shadeLine");
+        var shadeBtns = [];
+
+        SHADES.forEach(function (s) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "shade-chip";
+          b.setAttribute("aria-pressed", s.key === "blush" ? "true" : "false");
+          var dot = document.createElement("span");
+          dot.className = "cdot";
+          dot.style.setProperty("--c", s.color);
+          dot.style.background = s.color;
+          b.appendChild(dot);
+          b.appendChild(document.createTextNode(s.name));
+          b.addEventListener("click", function () { setShade(s); });
+          shadeRow.appendChild(b);
+          shadeBtns.push({ btn: b, shade: s });
+        });
+
+        function setShade(s) {
+          shadeBtns.forEach(function (x) {
+            x.btn.setAttribute("aria-pressed", x.shade.key === s.key ? "true" : "false");
+          });
+          bottle.style.setProperty("--shade", s.color);
+          bottle.classList.toggle("on-light", !!s.light);
+          bottleLabel.textContent = s.name;
+          shadeName.textContent = s.name;
+          shadeLine.textContent = s.line;
+          bottleLift.classList.remove("bottle-lift");
+          void bottleLift.offsetWidth;
+          bottleLift.classList.add("bottle-lift");
+        }
+        bottle.style.setProperty("--shade", "#e6a3ae");
+        bottle.classList.add("on-light");
+
+        /* ---------- 3 · DESIGN YOUR SET ---------- */
+        function singleSelect(containerId, onPick) {
+          var box = document.getElementById(containerId);
+          var btns = Array.prototype.slice.call(box.querySelectorAll("button"));
+          btns.forEach(function (b) {
+            b.addEventListener("click", function () {
+              btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+              onPick(b.getAttribute("data-value"));
+            });
+          });
+          return function () {
+            var sel = btns.filter(function (x) { return x.getAttribute("aria-pressed") === "true"; })[0];
+            return sel ? sel.getAttribute("data-value") : null;
+          };
+        }
+        var getShape = singleSelect("shapePills", function () {});
+        var getFinish = singleSelect("finishPills", function () {});
+        var getColor = singleSelect("colorDots", function () {});
+
+        var savedDesign = null;
+        var bookLookBtn = document.getElementById("bookLook");
+        bookLookBtn.addEventListener("click", function () {
+          savedDesign = { shape: getShape(), finish: getFinish(), color: getColor() };
+          var original = "Book This Look";
+          bookLookBtn.textContent = "Look Saved — Book Below";
+          setTimeout(function () { bookLookBtn.textContent = original; }, 2000);
+          document.getElementById("booking").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        /* ---------- 4 · BOOKING ---------- */
+        var SERVICES = ["Acrylic Full Sets", "Gel X", "Hard Gel", "Dip Powder", "Manicure", "Pedicure", "Nail Art", "Waxing", "Eyelash Extensions"];
+        var bk = { service: "Gel X", dateIdx: 0, time: null };
+
+        var chipService = document.getElementById("chipService");
+        var chipDay = document.getElementById("chipDay");
+
+        function laNow() {
+          return new Date(new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
+        }
+        var WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        var WD_LONG = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+        var nowLA = laNow();
+        var base = new Date(nowLA.getFullYear(), nowLA.getMonth(), nowLA.getDate());
+        var days = [];
+        for (var i = 0; days.length < 6 && i < 14; i++) {
+          var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+          if (d.getDay() === 0) continue; /* closed Sundays */
+          var label;
+          if (i === 0) label = "Today";
+          else if (i === 1) label = "Tomorrow";
+          else label = WD[d.getDay()];
+          label += " · " + MON[d.getMonth()] + " " + d.getDate();
+          days.push({
+            dow: d.getDay(),
+            label: label,
+            full: WD_LONG[d.getDay()] + ", " + MON[d.getMonth()] + " " + d.getDate(),
+            isToday: i === 0
+          });
+        }
+
+        function fmtTime(mins) {
+          var h = Math.floor(mins / 60), m = mins % 60;
+          var ap = h >= 12 ? "PM" : "AM";
+          var h12 = h % 12; if (h12 === 0) h12 = 12;
+          return h12 + ":" + (m < 10 ? "0" + m : m) + " " + ap;
+        }
+
+        /* Services */
+        var servicePills = document.getElementById("servicePills");
+        SERVICES.forEach(function (name) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "spill";
+          b.textContent = name;
+          b.setAttribute("aria-pressed", name === bk.service ? "true" : "false");
+          b.addEventListener("click", function () {
+            bk.service = name;
+            Array.prototype.forEach.call(servicePills.children, function (x) {
+              x.setAttribute("aria-pressed", x === b ? "true" : "false");
+            });
+            chipService.textContent = name;
+            document.getElementById("groupService").classList.remove("invalid");
+          });
+          servicePills.appendChild(b);
+        });
+
+        /* Dates */
+        var datePills = document.getElementById("datePills");
+        days.forEach(function (day, idx) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "spill";
+          b.textContent = day.label;
+          b.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
+          b.addEventListener("click", function () {
+            bk.dateIdx = idx;
+            Array.prototype.forEach.call(datePills.children, function (x, xi) {
+              x.setAttribute("aria-pressed", xi === idx ? "true" : "false");
+            });
+            chipDay.textContent = day.label;
+            document.getElementById("groupDate").classList.remove("invalid");
+            renderTimes();
+          });
+          datePills.appendChild(b);
+        });
+        chipDay.textContent = days[0].label;
+
+        /* Times */
+        var timeGrid = document.getElementById("timeGrid");
+        function renderTimes() {
+          var day = days[bk.dateIdx];
+          var close = day.dow === 6 ? 19 * 60 : 19 * 60 + 30; /* Sat 7:00 PM · Mon–Fri 7:30 PM */
+          var nowMins = nowLA.getHours() * 60 + nowLA.getMinutes();
+          timeGrid.innerHTML = "";
+          var firstEnabled = null, preferred = null;
+          for (var t = 10 * 60; t <= close - 30; t += 30) {
+            (function (t) {
+              var label = fmtTime(t);
+              var past = day.isToday && t <= nowMins;
+              var b = document.createElement("button");
+              b.type = "button";
+              b.className = "spill";
+              b.textContent = label;
+              b.disabled = past;
+              b.setAttribute("aria-pressed", "false");
+              b.addEventListener("click", function () {
+                bk.time = label;
+                Array.prototype.forEach.call(timeGrid.children, function (x) {
+                  x.setAttribute("aria-pressed", x === b ? "true" : "false");
+                });
+                document.getElementById("groupTime").classList.remove("invalid");
+              });
+              timeGrid.appendChild(b);
+              if (!past) {
+                if (!firstEnabled) firstEnabled = { btn: b, label: label };
+                if (label === bk.time) preferred = { btn: b, label: label };
+                if (label === "10:30 AM" && !preferred) preferred = { btn: b, label: label };
+              }
+            })(t);
+          }
+          var pick = preferred || firstEnabled;
+          if (pick) {
+            bk.time = pick.label;
+            pick.btn.setAttribute("aria-pressed", "true");
+          } else {
+            bk.time = null;
+          }
+        }
+        renderTimes();
+
+        /* Send on WhatsApp */
+        var nameInput = document.getElementById("bkName");
+        var phoneInput = document.getElementById("bkPhone");
+        nameInput.addEventListener("input", function () { nameInput.classList.remove("invalid"); });
+
+        document.getElementById("waSend").addEventListener("click", function () {
+          var missing = [];
+          if (!bk.service) missing.push(document.getElementById("groupService"));
+          if (bk.dateIdx === null || bk.dateIdx === undefined) missing.push(document.getElementById("groupDate"));
+          if (!bk.time) missing.push(document.getElementById("groupTime"));
+          var name = nameInput.value.trim();
+          if (!name) { nameInput.classList.add("invalid"); missing.push(nameInput); }
+          if (missing.length) {
+            missing.forEach(function (el) { el.classList.add("invalid"); });
+            missing[0].scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+          var lines = [
+            "Hello Cloud 9 Nails! I would like to book an appointment.",
+            "",
+            "Service: " + bk.service
+          ];
+          if (savedDesign) {
+            lines.push("My set: " + savedDesign.shape + " · " + savedDesign.finish + " · " + savedDesign.color);
+          }
+          lines.push("Day: " + days[bk.dateIdx].full);
+          lines.push("Time: " + bk.time);
+          lines.push("Name: " + name);
+          var phone = phoneInput.value.trim();
+          if (phone) lines.push("Phone: " + phone);
+          var url = "https://wa.me/18183582154?text=" + encodeURIComponent(lines.join("\n"));
+          window.open(url, "_blank");
+        });
+      })();
+    </script>
+  </body>
+</html>
